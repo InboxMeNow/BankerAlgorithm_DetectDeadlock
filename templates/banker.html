@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Thuật toán Banker{% endblock %}
+{% block main %}
+<header class="hero">
+  <div class="hero-row">
+    <hgroup>
+      <p class="page-nav"><a href="{{ url_for('home') }}">← Trang chủ</a></p>
+      <h1>Thuật toán Banker</h1>
+      <p>Kiểm tra an toàn, Need = Max − Allocation, mô phỏng cấp phát cho P<sub>i</sub>.</p>
+    </hgroup>
+    <button type="button" id="btnTheme" class="theme-toggle contrast outline" title="Chuyển giao diện sáng / tối" aria-label="Chuyển giao diện sáng hoặc tối">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </div>
+</header>
+
+<p id="userFeedback" class="user-feedback" role="status" aria-live="polite"></p>
+
+<article class="banker-step" aria-labelledby="step1-title">
+  <header class="step-header">
+    <span class="step-badge" aria-hidden="true">1</span>
+    <div>
+      <h2 id="step1-title">Kích thước bài toán</h2>
+      <p class="step-desc">Chọn <strong>n</strong> (tiến trình) và <strong>m</strong> (loại tài nguyên), rồi tạo bảng nhập hoặc dùng ví dụ có sẵn.</p>
+    </div>
+  </header>
+  <div class="grid controls-grid">
+    <label for="n">n — số tiến trình
+      <input type="number" id="n" name="n" min="1" max="32" value="5" inputmode="numeric" />
+    </label>
+    <label for="m">m — số loại tài nguyên
+      <input type="number" id="m" name="m" min="1" max="32" value="3" inputmode="numeric" />
+    </label>
+  </div>
+  <div class="btn-row">
+    <button type="button" id="btnBuild">Tạo / làm mới bảng</button>
+    <button type="button" id="btnDemo" class="secondary">Điền ví dụ mẫu</button>
+  </div>
+</article>
+
+<article class="banker-step" id="sectionInputs" hidden aria-labelledby="step2-title">
+  <header class="step-header">
+    <span class="step-badge" aria-hidden="true">2</span>
+    <div>
+      <h2 id="step2-title">Dữ liệu hệ thống</h2>
+      <p class="step-desc">Điền <strong>Available</strong>, <strong>Max</strong> và <strong>Allocation</strong> (số nguyên ≥ 0).</p>
+    </div>
+  </header>
+
+  <section class="field-section">
+    <h3>Available <small>(m phần tử)</small></h3>
+    <p class="muted"><small>Số đơn vị còn rảnh: R<sub>0</sub> … R<sub>m−1</sub>.</small></p>
+    <div id="availableRow" class="avail-grid" role="group" aria-label="Available"></div>
+  </section>
+
+  <div class="matrix-pair">
+    <section class="field-section">
+      <h3>Max <small>(n × m)</small></h3>
+      <p class="muted"><small>Nhu cầu tối đa theo tiến trình.</small></p>
+      <div id="maxMatrix" class="matrix-wrap overflow-auto"></div>
+    </section>
+    <section class="field-section">
+      <h3>Allocation <small>(n × m)</small></h3>
+      <p class="muted"><small>Đang được cấp cho mỗi tiến trình.</small></p>
+      <div id="allocMatrix" class="matrix-wrap overflow-auto"></div>
+    </section>
+  </div>
+
+  <footer class="action-footer">
+    <button type="button" id="btnSafety">Kiểm tra an toàn</button>
+    <p class="action-hint"><small>Tính Need = Max − Allocation và tìm một chuỗi an toàn.</small></p>
+  </footer>
+</article>
+
+<article class="banker-step" id="sectionResult" hidden aria-labelledby="step3-title">
+  <header class="step-header">
+    <span class="step-badge" aria-hidden="true">3</span>
+    <h2 id="step3-title">Kết quả kiểm tra an toàn</h2>
+  </header>
+  <div id="needBlock"></div>
+  <p id="safetyMsg" class="result-msg" role="status" aria-live="polite"></p>
+  <div id="sequenceBlock" class="sequence-block"></div>
+</article>
+
+<article class="banker-step" id="sectionRequest" hidden aria-labelledby="step4-title">
+  <header class="step-header">
+    <span class="step-badge" aria-hidden="true">4</span>
+    <div>
+      <h2 id="step4-title">Yêu cầu cấp phát</h2>
+      <p class="step-desc">Chọn tiến trình và vector Request. Chỉ cấp khi trạng thái sau thử vẫn <em>an toàn</em>.</p>
+    </div>
+  </header>
+  <div class="grid request-grid">
+    <label for="reqPi">Chỉ số tiến trình <em>i</em> (P<sub>i</sub>)
+      <input type="number" id="reqPi" name="reqPi" min="0" value="0" inputmode="numeric" />
+    </label>
+    <div class="request-group">
+      <span class="request-caption">Request</span>
+      <div id="requestRow" class="avail-grid" role="group" aria-label="Vector Request"></div>
+    </div>
+  </div>
+  <footer class="action-footer">
+    <button type="button" id="btnRequest">Thử cấp phát</button>
+    <p class="action-hint"><small>Nếu duyệt, Available và Allocation trên form được cập nhật.</small></p>
+  </footer>
+  <p id="requestMsg" class="result-msg" role="status" aria-live="polite"></p>
+</article>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='banker.js') }}"></script>
+{% endblock %}

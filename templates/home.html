@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Chọn chế độ{% endblock %}
+{% block main %}
+<header class="hero">
+  <div class="hero-row">
+    <hgroup>
+      <h1>Bài tập — Banker &amp; bế tắc</h1>
+      <p>Chọn một chế độ; mỗi màn hình chỉ có một thuật toán.</p>
+    </hgroup>
+    <button type="button" id="btnTheme" class="theme-toggle contrast outline" title="Chuyển giao diện sáng / tối" aria-label="Chuyển giao diện sáng hoặc tối">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </div>
+</header>
+
+<div class="mode-grid">
+  <article class="mode-card">
+    <h2>Thuật toán Banker</h2>
+    <p class="mode-desc">Trạng thái an toàn, Need, cấp phát tài nguyên theo yêu cầu.</p>
+    <a href="{{ url_for('banker_page') }}" role="button">Mở Banker</a>
+  </article>
+  <article class="mode-card mode-card-warn">
+    <h2>Nhận diện bế tắc</h2>
+    <p class="mode-desc">Available, Allocation và ma trận Request — phát hiện tiến trình bế tắc.</p>
+    <a href="{{ url_for('deadlock_page') }}" role="button" class="secondary">Mở nhận diện bế tắc</a>
+  </article>
+</div>
+{% endblock %}
+{% block scripts %}{% endblock %}

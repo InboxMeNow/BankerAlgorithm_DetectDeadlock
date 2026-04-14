@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Nhận diện bế tắc{% endblock %}
+{% block main %}
+<header class="hero">
+  <div class="hero-row">
+    <hgroup>
+      <p class="page-nav"><a href="{{ url_for('home') }}">← Trang chủ</a></p>
+      <h1>Nhận diện bế tắc</h1>
+      <p>Thuật toán Work / Finish với <strong>Available</strong>, <strong>Allocation</strong> và ma trận <strong>Request</strong>.</p>
+    </hgroup>
+    <button type="button" id="btnTheme" class="theme-toggle contrast outline" title="Chuyển giao diện sáng / tối" aria-label="Chuyển giao diện sáng hoặc tối">
+      <span aria-hidden="true">◐</span>
+    </button>
+  </div>
+</header>
+
+<p id="userFeedback" class="user-feedback" role="status" aria-live="polite"></p>
+
+<article class="banker-step" aria-labelledby="dl-step1">
+  <header class="step-header">
+    <span class="step-badge" aria-hidden="true">1</span>
+    <div>
+      <h2 id="dl-step1">Kích thước</h2>
+      <p class="step-desc">Chọn <strong>n</strong> và <strong>m</strong>, rồi tạo bảng nhập.</p>
+    </div>
+  </header>
+  <div class="grid controls-grid">
+    <label for="n">n — số tiến trình
+      <input type="number" id="n" name="n" min="1" max="32" value="2" inputmode="numeric" />
+    </label>
+    <label for="m">m — số loại tài nguyên
+      <input type="number" id="m" name="m" min="1" max="32" value="2" inputmode="numeric" />
+    </label>
+  </div>
+  <div class="btn-row">
+    <button type="button" id="btnBuild">Tạo / làm mới bảng</button>
+  </div>
+</article>
+
+<article class="banker-step banker-deadlock" id="sectionInputs" hidden aria-labelledby="dl-step2">
+  <header class="step-header">
+    <span class="step-badge step-badge-warn" aria-hidden="true">2</span>
+    <div>
+      <h2 id="dl-step2">Dữ liệu nhận diện bế tắc</h2>
+      <p class="step-desc">Request[i,j] = số đơn vị R<sub>j</sub> mà P<sub>i</sub> đang yêu cầu thêm.</p>
+    </div>
+  </header>
+  <p class="muted"><small>Ví dụ (n=2, m=2): Available = [0,0], Allocation = [[1,0],[0,1]], Request = [[0,1],[1,0]] → bế tắc.</small></p>
+
+  <section class="field-section">
+    <h3>Available <small>(m phần tử)</small></h3>
+    <div id="availableRow" class="avail-grid" role="group" aria-label="Available"></div>
+  </section>
+
+  <div class="matrix-pair">
+    <section class="field-section">
+      <h3>Allocation <small>(n × m)</small></h3>
+      <div id="allocMatrix" class="matrix-wrap overflow-auto"></div>
+    </section>
+    <section class="field-section">
+      <h3>Request <small>(n × m)</small></h3>
+      <div id="deadlockMatrix" class="matrix-wrap overflow-auto"></div>
+    </section>
+  </div>
+
+  <footer class="action-footer">
+    <div class="btn-row">
+      <button type="button" id="btnDeadlock" class="secondary">Kiểm tra bế tắc</button>
+      <button type="button" id="btnDeadlockDemo" class="outline">Nạp ví dụ bế tắc (2×2)</button>
+    </div>
+    <p class="action-hint"><small>Finish[i] = true nếu Allocation<sub>i</sub> toàn 0; lặp Request<sub>i</sub> ≤ Work.</small></p>
+  </footer>
+  <p id="deadlockMsg" class="result-msg" role="status" aria-live="polite"></p>
+  <div id="deadlockExtra" class="deadlock-extra"></div>
+</article>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='deadlock.js') }}"></script>
+{% endblock %}

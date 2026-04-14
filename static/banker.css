@@ -1,0 +1,564 @@
+/**
+ * Bổ sung cho Pico CSS — bảng ma trận, bước, thông báo.
+ * Pico: https://picocss.com
+ */
+
+/* Màu chủ đạo: indigo — hài hòa sáng/tối */
+:root {
+  --pico-primary: #5c6bc0;
+  --pico-primary-hover: #3f51b5;
+  --pico-primary-focus: rgba(92, 107, 192, 0.25);
+  --pico-border-radius: 12px;
+  /* Nhỏ hơn mặc định ~16px → ~14px; mọi rem trong Pico co theo */
+  --banker-font-scale: 0.875;
+}
+
+[data-theme="dark"] {
+  --pico-primary: #8b9cff;
+  --pico-primary-hover: #a8b4ff;
+  --pico-primary-focus: rgba(139, 156, 255, 0.28);
+}
+
+/* Nền trang + khung ứng dụng (không trải full chiều ngang) */
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 1.25rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  background: color-mix(in srgb, var(--pico-muted-color) 14%, var(--pico-background-color));
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1rem, 3vw, 1.5rem) clamp(1.25rem, 3vw, 2rem);
+  background: var(--pico-card-background-color, var(--pico-background-color));
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: 16px;
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.06),
+    0 12px 40px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="dark"] .app-shell {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, #fff 6%, transparent),
+    0 16px 48px rgba(0, 0, 0, 0.5);
+}
+
+main.banker-panel {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: calc(100% * var(--banker-font-scale, 0.875));
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  z-index: 999;
+  padding: 0.5rem 1rem;
+  background: var(--pico-primary);
+  color: var(--pico-primary-inverse);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+/* Hero */
+.hero {
+  margin-bottom: var(--pico-spacing);
+  padding-bottom: var(--pico-spacing);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.hero-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hero hgroup h1 {
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.02em;
+}
+
+.hero hgroup p {
+  margin-bottom: 0;
+  color: var(--pico-muted-color);
+}
+
+.page-nav {
+  margin: 0 0 0.35rem;
+  font-size: 0.88rem;
+}
+
+.page-nav a {
+  color: var(--pico-primary);
+  text-decoration: none;
+}
+
+.page-nav a:hover {
+  text-decoration: underline;
+}
+
+/* Trang chọn chế độ */
+.mode-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: var(--pico-spacing);
+}
+
+@media (min-width: 560px) {
+  .mode-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mode-card {
+  margin: 0;
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+}
+
+.mode-card h2 {
+  margin-bottom: 0.35rem;
+  font-size: 1.05rem;
+}
+
+.mode-desc {
+  margin: 0 0 1rem;
+  font-size: 0.9rem;
+  color: var(--pico-muted-color);
+}
+
+.mode-card > a[role="button"] {
+  margin-bottom: 0;
+}
+
+.mode-card-warn {
+  border-left: 4px solid color-mix(in srgb, #e65100 55%, var(--pico-muted-border-color));
+}
+
+.theme-toggle {
+  flex-shrink: 0;
+  width: auto;
+  min-width: 3rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Bước */
+.banker-step {
+  margin-top: var(--pico-spacing);
+}
+
+.banker-step[hidden] {
+  display: none !important;
+}
+
+.step-header {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.step-header h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.15rem;
+}
+
+.step-desc {
+  margin: 0;
+  color: var(--pico-muted-color);
+  font-size: 0.95rem;
+}
+
+.step-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--pico-primary);
+  color: var(--pico-primary-inverse);
+  font-weight: 700;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.step-badge-warn {
+  background: color-mix(in srgb, #e65100 85%, var(--pico-primary));
+  color: #fff;
+}
+
+.banker-deadlock {
+  border-left: 4px solid color-mix(in srgb, #e65100 55%, var(--pico-muted-border-color));
+}
+
+.controls-grid {
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 576px) {
+  .controls-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.field-section {
+  margin-bottom: var(--pico-spacing);
+}
+
+.field-section h3 {
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+}
+
+.field-section h3 small {
+  font-weight: 400;
+  color: var(--pico-muted-color);
+}
+
+.muted {
+  margin-bottom: 0.65rem;
+}
+
+/* Available / Request: lưới ô */
+.avail-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: flex-end;
+}
+
+.avail-grid label.cell-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+  margin: 0;
+  color: var(--pico-muted-color);
+}
+
+/* R0, R1, R2 — một dòng, chữ lớn rõ */
+.avail-grid label.cell-label .resource-tag {
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--pico-color);
+}
+
+[data-theme="dark"] .avail-grid label.cell-label .resource-tag {
+  color: color-mix(in srgb, var(--pico-color) 92%, var(--pico-muted-color));
+}
+
+.avail-grid label.cell-label input {
+  width: 4.5rem;
+  margin: 0;
+}
+
+.matrix-pair {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--pico-spacing);
+}
+
+@media (min-width: 768px) {
+  .matrix-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.overflow-auto {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.matrix-wrap {
+  margin: 0 -0.25rem;
+  padding: 0 0.25rem;
+}
+
+.matrix-wrap table {
+  width: 100%;
+  margin-bottom: 0;
+  font-size: 0.9rem;
+}
+
+.matrix-wrap th,
+.matrix-wrap td {
+  padding: 0.35rem 0.4rem;
+  vertical-align: middle;
+}
+
+.matrix-wrap thead th {
+  font-size: 0.78rem;
+  text-transform: none;
+}
+
+.matrix-wrap tbody th {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.matrix-wrap td input {
+  width: 100%;
+  min-width: 3rem;
+  max-width: 4.25rem;
+  margin: 0;
+  padding: 0.35rem 0.4rem;
+  text-align: center;
+}
+
+.action-footer {
+  margin-top: var(--pico-spacing);
+  padding-top: var(--pico-spacing);
+  border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.action-footer .action-hint {
+  margin: 0.5rem 0 0;
+  color: var(--pico-muted-color);
+}
+
+.request-grid {
+  align-items: end;
+}
+
+@media (min-width: 576px) {
+  .request-grid {
+    grid-template-columns: minmax(8rem, 12rem) 1fr;
+  }
+}
+
+.request-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.request-caption {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pico-muted-color);
+}
+
+/* Thông báo */
+.user-feedback {
+  margin: 0 0 var(--pico-spacing);
+  min-height: 0;
+  padding: 0;
+  border-radius: var(--pico-border-radius);
+  font-size: 0.95rem;
+}
+
+.user-feedback:not(:empty) {
+  padding: 0.75rem 1rem;
+}
+
+.user-feedback.is-error {
+  background: color-mix(in srgb, #c62828 10%, var(--pico-background-color));
+  border: 1px solid color-mix(in srgb, #c62828 35%, var(--pico-muted-border-color));
+  color: #b71c1c;
+}
+
+[data-theme="dark"] .user-feedback.is-error {
+  color: #ffccbc;
+  border-color: color-mix(in srgb, #ff8a65 40%, var(--pico-muted-border-color));
+  background: color-mix(in srgb, #c62828 18%, var(--pico-background-color));
+}
+
+.user-feedback.is-success {
+  background: color-mix(in srgb, #2e7d32 10%, var(--pico-background-color));
+  border: 1px solid color-mix(in srgb, #2e7d32 35%, var(--pico-muted-border-color));
+  color: #1b5e20;
+}
+
+[data-theme="dark"] .user-feedback.is-success {
+  color: #c8e6c9;
+  border-color: color-mix(in srgb, #81c784 35%, var(--pico-muted-border-color));
+  background: color-mix(in srgb, #2e7d32 18%, var(--pico-background-color));
+}
+
+.result-msg {
+  margin: 0.75rem 0 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--pico-border-radius);
+  border: 1px solid var(--pico-muted-border-color);
+  background: var(--pico-card-background-color);
+}
+
+.result-msg:empty {
+  display: none;
+}
+
+.result-msg.ok {
+  border-color: color-mix(in srgb, #2e7d32 40%, var(--pico-muted-border-color));
+  color: #2e7d32;
+}
+
+[data-theme="dark"] .result-msg.ok {
+  color: #a5d6a7;
+  border-color: color-mix(in srgb, #81c784 40%, var(--pico-muted-border-color));
+}
+
+.result-msg.err {
+  border-color: color-mix(in srgb, #c62828 40%, var(--pico-muted-border-color));
+  color: #c62828;
+}
+
+[data-theme="dark"] .result-msg.err {
+  color: #ffab91;
+  border-color: color-mix(in srgb, #ff8a65 40%, var(--pico-muted-border-color));
+}
+
+.need-table {
+  margin-top: 0.25rem;
+}
+
+.need-table strong {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.need-table table {
+  font-size: 0.88rem;
+}
+
+.need-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--pico-muted-color) 6%, transparent);
+}
+
+.sequence-block {
+  margin-top: 0.65rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--pico-border-radius);
+  border: 1px dashed var(--pico-muted-border-color);
+  background: var(--pico-card-background-color);
+  font-size: 0.92rem;
+  color: var(--pico-muted-color);
+}
+
+.sequence-block:empty {
+  display: none;
+}
+
+.seq-chip {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  margin: 0 0.15rem;
+  border-radius: 6px;
+  background: var(--pico-background-color);
+  border: 1px solid var(--pico-muted-border-color);
+  font-weight: 600;
+  color: var(--pico-color);
+}
+
+.seq-chip-warn {
+  border-color: color-mix(in srgb, #e65100 45%, var(--pico-muted-border-color));
+  background: color-mix(in srgb, #e65100 12%, var(--pico-background-color));
+  color: color-mix(in srgb, #e65100 90%, var(--pico-color));
+}
+
+.deadlock-extra {
+  margin-top: 0.5rem;
+}
+
+.deadlock-extra:empty {
+  display: none;
+}
+
+.deadlock-detail {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--pico-muted-color);
+}
+
+.site-footer {
+  margin-top: calc(var(--pico-spacing) * 1.5);
+  padding-top: var(--pico-spacing);
+  border-top: 1px solid var(--pico-muted-border-color);
+  color: var(--pico-muted-color);
+}
+
+.site-footer code {
+  font-size: 0.88em;
+}
+
+/* Nút đang tải (nền primary: vòng trắng; nút secondary/outline: vòng primary) */
+button.loading {
+  position: relative;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+button.loading::after {
+  content: "";
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  top: 50%;
+  left: 50%;
+  margin: -0.55rem 0 0 -0.55rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: banker-spin 0.65s linear infinite;
+}
+
+button.secondary.loading::after,
+button.outline.loading::after,
+button.contrast.outline.loading::after {
+  border: 2px solid color-mix(in srgb, var(--pico-primary) 25%, transparent);
+  border-top-color: var(--pico-primary);
+}
+
+@keyframes banker-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button.loading::after {
+    animation: none;
+    border-top-color: transparent;
+  }
+}

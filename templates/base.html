@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}OS Lab{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='banker.css') }}" />
+  <script>
+    (function () {
+      var t = localStorage.getItem("banker-theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      else if (window.matchMedia("(prefers-color-scheme: light)").matches)
+        document.documentElement.setAttribute("data-theme", "light");
+    })();
+  </script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung</a>
+
+  <div class="app-shell">
+  <main id="main" class="banker-panel">
+    {% block main %}{% endblock %}
+    <footer class="site-footer">
+      <small>Chạy cục bộ: <code>python app.py</code> — <code>http://127.0.0.1:5000</code></small>
+    </footer>
+  </main>
+  </div>
+  <script src="{{ url_for('static', filename='common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
